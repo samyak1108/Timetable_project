@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Master Timetable</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h1>📅 Master Timetable (1st – 6th Semester)</h1>
+
+    <!-- Absent Faculty Form -->
+    <form method="POST" class="faculty-form">
+      <h2>Mark Absent Professors</h2>
+      <div class="faculty-list">
+        {% for f in faculty_list %}
+          <label class="faculty-item">
+            <input type="checkbox" name="absent" value="{{ f }}">
+            {{ f }}
+          </label>
+        {% endfor %}
+      </div>
+      <button type="submit" class="btn">Generate Timetable</button>
+    </form>
+
+    <!-- Timetable -->
+    {% if timetable %}
+      <h2>Generated Timetable</h2>
+      <table>
+        <tr>
+          <th>Day / Slot</th>
+          {% for sem in semesters %}
+            <th>{{ sem }} Sem</th>
+          {% endfor %}
+        </tr>
+        {% for day in days %}
+          {% for slot in slots %}
+            <tr>
+              <td><b>{{ day }} - {{ slot }}</b></td>
+              {% for sem in semesters %}
+                {% set val = timetable[day][slot][sem] %}
+                <td class="{% if 'Free' in val %}free{% endif %}">
+                  {{ val }}
+                </td>
+              {% endfor %}
+            </tr>
+          {% endfor %}
+        {% endfor %}
+      </table>
+    {% endif %}
+  </div>
+</body>
+</html>

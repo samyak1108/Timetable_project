@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>College Timetable System</title>
+
+  <style>
+    /* ========= Background Image Area ========= */
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: "Poppins", Arial, sans-serif;
+
+      /* Insert your bg.jpg here */
+    background: url("{{ url_for('static', filename='images/bg.jpg') }}") 
+                  no-repeat center center/cover;
+      backdrop-filter: blur(5px);
+    }
+
+    /* ========= Glassmorphic Box ========= */
+    .box {
+      width: 420px;
+      text-align: center;
+      padding: 40px;
+      border-radius: 20px;
+
+      background: rgba(255, 255, 255, 0.25);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.4);
+
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ========= Heading Style ========= */
+    h1 {
+      font-size: 32px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 25px;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.45);
+    }
+
+    /* ========= Buttons ========= */
+    a {
+      display: block;
+      padding: 14px 25px;
+      margin: 12px auto;
+      width: 70%;
+      text-decoration: none;
+      color: white;
+      font-size: 18px;
+      font-weight: 600;
+      border-radius: 10px;
+
+      background: linear-gradient(135deg, #2979ff, #0a47a9);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    a:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.35);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="box">
+    <h1>📘 College Timetable System</h1>
+    <a href="/login">Login</a>
+    <a href="/register">Register</a>
+  </div>
+</body>
+</html>

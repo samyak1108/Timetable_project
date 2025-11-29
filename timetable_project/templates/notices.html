@@ -1,0 +1,33 @@
+  {% extends "base.html" %}
+  {% block title %}Manage Notices{% endblock %}
+  {% block content %}
+    <h2>📢 Manage Notices</h2>
+
+    <!-- Add Notice Form -->
+    <form method="POST">
+      <input type="hidden" name="action" value="add">
+      <input type="text" name="title" placeholder="Notice Title" required>
+      <br><br>
+      <textarea name="content" placeholder="Notice Content" rows="3" cols="50" required></textarea>
+      <br><br>
+      <button type="submit">➕ Add Notice</button>
+    </form>
+
+    <hr>
+
+    <!-- Existing Notices -->
+    <h3>Existing Notices</h3>
+    {% for notice in notices %}
+      <form method="POST" style="margin-bottom:15px; border:1px solid #ccc; padding:10px; border-radius:6px;">
+        <input type="hidden" name="notice_id" value="{{ notice.id }}">
+        <input type="text" name="title" value="{{ notice.title }}" required>
+        <br><br>
+        <textarea name="content" rows="3" cols="50" required>{{ notice.content }}</textarea>
+        <br><br>
+        <button type="submit" name="action" value="edit">✏️ Edit</button>
+        <button type="submit" name="action" value="delete" style="background:#e74c3c; color:white;">❌ Delete</button>
+      </form>
+    {% else %}
+      <p>No notices uploaded yet.</p>
+    {% endfor %}
+  {% endblock %}

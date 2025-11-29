@@ -1,0 +1,54 @@
+  {% extends "base.html" %}
+  {% block title %}Professor Timetable{% endblock %}
+
+  {% block content %}
+    <h2 class="text-center" style="margin-top: 20px; font-size: 28px; font-weight: bold;">
+      👨‍🏫 Professor Timetable
+    </h2>
+    <p class="text-center" style="font-size: 16px; color: #555;">
+      Automatically scheduled classes without overlapping faculty.
+    </p>
+
+    <table style="
+        margin: 30px auto;
+        width: 90%;
+        border-collapse: collapse;
+        font-size: 18px;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+      ">
+      <thead>
+        <tr style="background: #4a90e2; color: white;">
+          <th style="padding: 12px; border: 1px solid #ddd;">Day / Time</th>
+          {% for slot in slots %}
+            <th style="padding: 12px; border: 1px solid #ddd;">{{ slot }}</th>
+          {% endfor %}
+        </tr>
+      </thead>
+
+      <tbody>
+        {% for day in days %}
+        <tr style="background: #f9f9f9; text-align:center;">
+          <td style="padding: 10px; font-weight: bold; border: 1px solid #ddd;">{{ day }}</td>
+
+          {% for slot in slots %}
+            <td style="padding: 10px; border: 1px solid #ddd;">
+              {% if timetable[day][slot] %}
+                <div style="font-weight: bold; color: #333;">
+                  {{ timetable[day][slot].professor }}
+                </div>
+                <div style="font-size: 14px; color: #555;">
+                  {{ timetable[day][slot].subject }}
+                </div>
+              {% else %}
+                <span style="color: #aaa;">Free</span>
+              {% endif %}
+            </td>
+          {% endfor %}
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+  {% endblock %}

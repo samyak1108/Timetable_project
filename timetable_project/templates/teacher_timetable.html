@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Teacher Timetable{% endblock %}
+{% block content %}
+<h2 style="text-align:center; margin-bottom:20px;">📅 Manage Timetable</h2>
+
+<form method="POST">
+  <table style="border-collapse: collapse; width: 100%; height: 80vh; margin:auto; text-align:center; table-layout: fixed;">
+    <thead>
+      <tr style="background:#34495e; color:white; font-size:16px; border-bottom:2px solid #2c3e50;">
+        <th style="border-right:2px solid #2c3e50;">Day / Time</th>
+        {% for slot in slots %}
+          {% if slot == "12:45-1:25" %}
+            <th style="background:#f39c12; border-right:2px solid #2c3e50;">{{ slot }}<br>(Lunch)</th>
+          {% else %}
+            <th style="border-right:2px solid #2c3e50;">{{ slot }}</th>
+          {% endif %}
+        {% endfor %}
+      </tr>
+    </thead>
+    <tbody>
+      {% for day in days %}
+        <tr style="font-size:16px; border-bottom:2px solid #2c3e50;">
+          <td style="font-weight:bold; background:#ecf0f1; border-right:2px solid #2c3e50;">{{ day }}</td>
+          {% for slot in slots %}
+            {% if slot == "12:45-1:25" %}
+              <td style="background:#f39c12; font-weight:bold; border-right:2px solid #2c3e50;">LUNCH BREAK</td>
+            {% else %}
+              <td style="background:#dff9fb; font-weight:bold; border-right:2px solid #2c3e50;">
+                <select name="{{ day }}-{{ slot }}" style="width:100%; font-size:16px; padding:5px;">
+                  <option value="">-- Select --</option>
+                  {% for subject in subjects %}
+                    <option value="{{ subject }}" {% if timetable.get(day) and timetable[day].get(slot) == subject %}selected{% endif %}>
+                      {{ subject }}
+                    </option>
+                  {% endfor %}
+                </select>
+              </td>
+            {% endif %}
+          {% endfor %}
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <!-- Save & Reset Buttons -->
+  <div style="position:fixed; bottom:20px; right:20px;">
+    <button type="submit" name="action" value="save"
+            style="padding:12px 25px; background:#3498db; color:white; border:none; border-radius:5px; margin-right:10px; font-size:16px;">
+      💾 Save
+    </button>
+    <button type="submit" name="action" value="reset"
+            style="padding:12px 25px; background:#e74c3c; color:white; border:none; border-radius:5px; font-size:16px;">
+      🔄 Reset
+    </button>
+  </div>
+</form>
+{% endblock %}
+

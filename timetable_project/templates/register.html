@@ -1,0 +1,117 @@
+  {% extends "base.html" %}
+
+  {% block title %}Register{% endblock %}
+
+  {% block navbar %}
+  {# Empty block removes navbar from this page #}
+  {% endblock %}
+
+  {% block content %}
+
+  <style>
+    .register-box {
+      width: 400px;
+      margin: 40px auto;
+      padding: 35px;
+      text-align: center;
+
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(18px);
+
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,0.25);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+
+      animation: fadeIn 0.8s ease-in-out;
+    }
+
+    h2 {
+      color: #333; /* adjust text color to be visible */
+      font-size: 28px;
+      margin-bottom: 20px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 12px;
+      margin: 12px 0;
+      border-radius: 10px;
+      border: none;
+
+      background: rgba(255,255,255,0.85);
+      font-size: 16px;
+      outline: none;
+    }
+
+    input:focus, select:focus {
+      box-shadow: 0 0 8px rgba(41,121,255,0.9);
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 10px;
+
+      background: linear-gradient(135deg, #2979ff, #113d8d);
+      color: white;
+      font-size: 18px;
+      font-weight: 600;
+
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.25s ease;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+    }
+
+    .login-link {
+      text-align:center;
+      margin-top: 15px;
+      font-size: 15px;
+    }
+
+    a {
+      color: #2979ff;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+
+  <div class="register-box">
+    <h2>🔐 Create Account</h2>
+
+    <form method="POST">
+      <input type="text" name="username" placeholder="Enter Username" required>
+
+      <input type="password" name="password" placeholder="Create Password" required>
+
+      <select name="role" required>
+        <option value="">-- Select Role --</option>
+        <option value="teacher">Teacher</option>
+        <option value="student">Student</option>
+      </select>
+
+      <button type="submit">Register</button>
+    </form>
+
+    <p class="login-link">
+      Already have an account?  
+      <a href="{{ url_for('login') }}">Login</a>
+    </p>
+  </div>
+
+  {% endblock %}

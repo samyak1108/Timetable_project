@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}Teacher Dashboard{% endblock %}
+
+{% block content %}
+  <h2>Welcome, {{ username }} 👩‍🏫</h2>
+  <p>Here you can manage your timetable and notices.</p>
+
+  <div class="dashboard-grid">
+    <div class="card">
+      <h3>📅 Timetable</h3>
+      <p>Create and manage your class timetable.</p>
+      <a href="{{ url_for('teacher_timetable') }}" class="btn">Open</a>
+    </div>
+
+    <div class="card">
+      <h3>📢 Notices</h3>
+      <p>Post, edit, or remove important announcements.</p>
+      <a href="{{ url_for('teacher_notices') }}" class="btn">Manage</a>
+    </div>
+
+    <div class="card">
+      <h3>👨‍🏫 Professor Timetable</h3>
+      <p>View the automatically scheduled professor timetable.</p>
+      <a href="{{ url_for('professor_timetable') }}" class="btn">View</a>
+    </div>
+
+    <div class="card logout-card">
+      <h3>🚪 Logout</h3>
+      <p>Exit your account safely.</p>
+      <a href="{{ url_for('logout') }}" class="btn logout-btn">Logout</a>
+    </div>
+  </div>
+
+  <style>
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+    .card {
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    .card h3 {
+      margin-bottom: 10px;
+    }
+    .btn {
+      display: inline-block;
+      padding: 10px 15px;
+      margin-top: 10px;
+      background: #1abc9c;
+      color: white;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: background 0.3s;
+    }
+    .btn:hover {
+      background: #16a085;
+    }
+    .logout-card {
+      background: #ffeaea;
+    }
+    .logout-btn {
+      background: red;
+    }
+    .logout-btn:hover {
+      background: darkred;
+    }
+  </style>
+{% endblock %}

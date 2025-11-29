@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Student Timetable{% endblock %}
+
+{% block content %}
+<h2 style="text-align:center; margin-bottom:20px;">📅 Your Timetable</h2>
+
+<table style="border-collapse: collapse; width: 100%; height: 80vh; margin:auto; text-align:center; table-layout: fixed;">
+  <thead>
+    <tr style="background:#34495e; color:white; font-size:16px; border-bottom:2px solid #2c3e50;">
+      <th style="border-right:2px solid #2c3e50;">Day / Time</th>
+      {% for slot in slots %}
+        {% if slot == "12:45-1:25" %}
+          <th style="background:#f39c12; border-right:2px solid #2c3e50;">{{ slot }}<br>(Lunch)</th>
+        {% else %}
+          <th style="border-right:2px solid #2c3e50;">{{ slot }}</th>
+        {% endif %}
+      {% endfor %}
+    </tr>
+  </thead>
+  <tbody>
+    {% for day in days %}
+      <tr style="font-size:16px; border-bottom:2px solid #2c3e50;">
+        <td style="font-weight:bold; background:#ecf0f1; border-right:2px solid #2c3e50;">{{ day }}</td>
+        {% for slot in slots %}
+          {% if slot == "12:45-1:25" %}
+            <td style="background:#f39c12; font-weight:bold; border-right:2px solid #2c3e50;">LUNCH BREAK</td>
+          {% else %}
+            <td style="background:#dff9fb; font-weight:bold; border-right:2px solid #2c3e50;">
+              {{ timetable.get(day, {}).get(slot, "-") }}
+            </td>
+          {% endif %}
+        {% endfor %}
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
+
+
+
+

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Manage Notices{% endblock %}
+{% block content %}
+  <h2 style="text-align:center;">📢 Manage Notices</h2>
+
+  <!-- Add Notice -->
+  <form method="POST" style="margin-bottom:20px;">
+    <input type="hidden" name="action" value="add">
+    <input type="text" name="title" placeholder="Notice Title" required>
+    
+  </form>
+
+  {% if notices %}
+    <ul style="list-style:none; padding:0;">
+      {% for notice in notices %}
+        <li style="margin:15px 0; padding:15px; border:1px solid #ccc; border-radius:8px;">
+          <h3>{{ notice.title }}</h3>
+          <p>{{ notice.content }}</p>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p style="text-align:center;">No notices yet.</p>
+  {% endif %}
+{% endblock %}
